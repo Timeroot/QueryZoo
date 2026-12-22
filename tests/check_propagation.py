@@ -1,4 +1,4 @@
-"""Known upper bounds must survive exact equivalences and downstream chains."""
+"""Check propagated upper bounds and separations from recorded witnesses."""
 
 
 def run(ctx):
@@ -37,6 +37,14 @@ def run(ctx):
         lower = z.best.get((mid, "UCmin"), {}).get("total", {}).get("lo")
         if lower and lower["exp"] > 1 + 1e-8:
             ctx.bad(f"{mid} vs UCmin: superlinear separation contradicts linear bound")
+            ok = False
+
+    # XOR with a fresh bit transfers the certificate lower bound to both sides.
+    for mid, exp in (("R", 2), ("Q", 4), ("lambda", 4), ("adeg", 4),
+                     ("deg", 2), ("s", 3)):
+        lower = z.best.get(("UCmin", mid), {}).get("total", {}).get("lo")
+        if not lower or lower["exp"] < exp - 1e-8:
+            ctx.bad(f"UCmin vs {mid}: expected a lower exponent of at least {exp}")
             ok = False
 
     checked = 0

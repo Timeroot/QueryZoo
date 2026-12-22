@@ -348,6 +348,20 @@ measures:
     - 'For nonconstant total $f$, $\mathrm{fbs}(f) \le 2\,\mathrm{UC}_{\min}(f)-1$ [BHT17, Theorem 9]. The coefficient is sharp on [[BHTTournament]].'
     - 'For total $f$, $\deg(f)\le\mathrm{UC}_{\min}(f)$ by summing disjoint term indicators for the cheaper side [BBGJK21, Corollary 4].'
     - '$\mathrm{UC}_{\min}\le\mathrm{UC}$. The example [[PabbarajuDNF]] has $\mathrm{C}=\Omega(\mathrm{UC}_{\min}^2)$ [Pabbaraju26, Theorem 1].'
+    - >-
+      For any total Boolean $f$, put $g(x,z)=f(x)\oplus z$ with one new bit $z$.
+      Then $\mathrm{UC}^0(g)=\mathrm{UC}^1(g)=\mathrm{UC}(f)+1$.
+      Fix an output $b$. Every $b$-certificate for $g$ fixes $z$, since flipping $z$
+      flips the output. In an unambiguous cover, group the certificates by $z=t$
+      and delete that literal. The two groups are unambiguous covers of the
+      $(b\oplus t)$-inputs of $f$ for $t=0,1$. Conversely, appending $z=t$ to
+      the corresponding covers of $f$ gives an unambiguous cover of the $b$-inputs
+      of $g$. Thus the optimal width is one plus the larger of the two widths for $f$.
+    - >-
+      In particular, $\mathrm{UC}_{\min}(g)=\mathrm{UC}(f)+1\ge\mathrm{C}(f)+1$.
+      See [[ChampionXorBit]] for separations from $\mathrm{R},\mathrm{Q},\lambda$
+      and $\widetilde{\deg}$, [[PabbarajuDNFXorBit]] for $\deg$, and
+      [[PabbarajuCubicXorBit]] for $\mathrm{s}$.
   refs: [BHT17, BBGJK21, Pabbaraju26]
   related: [UC, Cmin, C, fbs, D]
   see_also: [UC, C, lambda, fbs, D]
