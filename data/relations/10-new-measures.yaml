@@ -135,11 +135,7 @@ relations:
       note: |
         $\mathrm{UC}_{\min} = \min\{\mathrm{UC}^0,\mathrm{UC}^1\}$ and
         $\mathrm{UC} = \max\{\mathrm{UC}^0,\mathrm{UC}^1\}$ [BHT17, Sec. 2.5]:
-        the cheaper side is at most the dearer one. As with $\mathrm{C}^0$, this
-        is the line that gives the row an upper bound of any kind -- the other
-        recorded $\mathrm{UC}_{\min}$ facts,
-        $\mathrm{D} \le \mathrm{UC}_{\min}^2$ and
-        $\mathrm{fbs} \le 2\,\mathrm{UC}_{\min}-1$, both point the other way.
+        the minimum cannot exceed the maximum, including on a promise.
       conf: high
   see_also: [UCmin, UC, C, D, fbs]
 
@@ -155,6 +151,52 @@ relations:
         it is recorded here so all measures upper-bounded by D inherit it.'
       conf: high
   see_also: [UCmin, UC, C, R, Q]
+
+- from: fbs
+  to: UCmin
+  setting: total
+  status: settled
+  upper:
+    - stmt: '\mathrm{fbs}(f)\le 2\,\mathrm{UC}_{\min}(f)-1 \quad (f\text{ nonconstant})'
+      refs: [BHT17]
+      note: 'Theorem 9. The quantity called $\mathrm{RC}$ in Section 2.4 is the fractional packing number, called $\mathrm{fbs}$ here.'
+      conf: high
+    - stmt: '\mathrm{fbs}(f)\le 2\,\mathrm{UC}_{\min}(f)'
+      form: {exp: 1, kind: const}
+      refs: [BHT17]
+      note: 'This consequence also covers constants, where both sides vanish.'
+      conf: high
+  lower:
+    - stmt: '\mathrm{fbs}(f_k)=2\,\mathrm{UC}_{\min}(f_k)-1'
+      form: {exp: 1, kind: const}
+      refs: [BHT17]
+      witness: BHTTournament
+      note: 'The odd-size example following the proof of Theorem 9 attains equality.'
+      conf: high
+  see_also: [UCmin, bs, RC, BHTTournament]
+
+- from: deg
+  to: UCmin
+  setting: total
+  status: settled
+  upper:
+    - stmt: '\deg(f)\le\mathrm{UC}_{\min}(f)'
+      form: {exp: 1, kind: exact}
+      refs: [BBGJK21, Pabbaraju26]
+      note: |
+        Use the observation following Corollary 4 of [BBGJK21] on each side.
+        Summing the indicators of disjoint certificates for the cheaper side
+        represents either $f$ or $1-f$. Complementing preserves the degree
+        of a nonconstant function. See also [Pabbaraju26, Corollary 1.2].
+      conf: high
+  lower:
+    - stmt: '\deg(\mathrm{PARITY}_n)=\mathrm{UC}_{\min}(\mathrm{PARITY}_n)=n'
+      form: {exp: 1, kind: exact}
+      refs: [BBGJK21, BHT17]
+      witness: PARITY
+      note: 'Parity has full degree and every monochromatic subcube is a point.'
+      conf: high
+  see_also: [UCmin, UC, PARITY]
 
 # ================================================ one-sided sensitivity
 

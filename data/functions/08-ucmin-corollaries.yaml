@@ -1,0 +1,58 @@
+# Elementary corollaries. The cited papers give the starting families.
+functions:
+- id: ChampionXorBit
+  name: Championship function with one extra XOR bit
+  group: separating-total
+  kind: total
+  order: 120
+  short: 'Quadratic separation of $\mathrm{UC}_{\min}$ from $\mathrm{R}$ and quartic separations from $\mathrm{Q},\lambda,\widetilde{\deg}$, up to logarithms.'
+  definition: |
+    Let $f$ be [[Champion]] and set $g(x,z)=f(x)\oplus z$ for one new bit $z$.
+  notes: |
+    The identity proved under [[UCmin]] gives
+    $\mathrm{UC}_{\min}(g)=\mathrm{UC}(f)+1\ge\mathrm{C}(f)+1$.
+    By [BenDavidKothari26, Theorem 1] this is $\Omega(n^2)$, while
+    $\mathrm{R}(g)=\widetilde O(n)$ and $\mathrm{Q}(g)=\widetilde O(\sqrt n)$.
+  scale: {var: n}
+  values:
+    - {measure: UCmin, value: '\Omega(n^2)', refs: [BenDavidKothari26, BHT17], note: 'Apply the XOR identity in [[UCmin]] to the certificate bound in Theorem 1.'}
+    - {measure: R, value: '\widetilde O(n)', refs: [BenDavidKothari26], note: 'Run the randomized algorithm of Theorem 1 and query the extra bit.'}
+    - {measure: Q, value: '\widetilde O(\sqrt n)', refs: [BenDavidKothari26], note: 'The extra bit costs one more quantum query with no additional error.'}
+    - {measure: lambda, value: '\widetilde O(\sqrt n)', refs: [BenDavidKothari26, ABKRT21], note: 'Apply $\lambda=O(\mathrm{Q})$ from [ABKRT21, Lemma 9].'}
+    - {measure: adeg, value: '\widetilde O(\sqrt n)', refs: [BenDavidKothari26, BBCMdW01], note: 'Apply $\widetilde{\deg}\le 2\mathrm{Q}$ from [BBCMdW01, Theorem 4.8].'}
+  refs: [BenDavidKothari26, BHT17, ABKRT21, BBCMdW01]
+  see_also: [Champion, UCmin, R, Q, lambda, adeg]
+
+- id: PabbarajuDNFXorBit
+  name: Unambiguous DNF with one extra XOR bit
+  group: separating-total
+  kind: total
+  order: 121
+  short: 'Quadratic separation of $\mathrm{UC}_{\min}$ from degree.'
+  definition: |
+    Let $f$ be [[PabbarajuDNF]] and set $g(x,z)=f(x)\oplus z$ for one new bit $z$.
+    Theorem 1 of [Pabbaraju26] gives $\mathrm{C}_0(f)=\Omega(n^2)$
+    and $\mathrm{UC}_1(f)=O(n)$. Apply the identity proved under [[UCmin]].
+  scale: {var: n}
+  values:
+    - {measure: UCmin, value: '\Omega(n^2)', refs: [Pabbaraju26, BHT17], note: 'Use $\mathrm{UC}_{\min}(g)=\mathrm{UC}(f)+1\ge\mathrm{C}_0(f)+1$.'}
+    - {measure: deg, value: 'O(n)', refs: [Pabbaraju26, BBGJK21], note: 'The disjoint terms give $\deg(f)\le\mathrm{UC}_1(f)$ as in [BBGJK21, Corollary 4]. Use $g=f+z-2zf$.'}
+  refs: [Pabbaraju26, BBGJK21, BHT17]
+  see_also: [PabbarajuDNF, UCmin, deg]
+
+- id: PabbarajuCubicXorBit
+  name: Certificate–sensitivity separator with one extra XOR bit
+  group: separating-total
+  kind: total
+  order: 122
+  short: 'Cubic separation of $\mathrm{UC}_{\min}$ from sensitivity.'
+  definition: |
+    Let $f$ be [[PabbarajuCubicSensitivity]] and set $g(x,z)=f(x)\oplus z$
+    for one new bit $z$. Apply the identity proved under [[UCmin]]
+    to equations (43) and (44) of [Pabbaraju26, Appendix C].
+  scale: {var: n}
+  values:
+    - {measure: UCmin, value: '\Omega(n^3)', refs: [Pabbaraju26, BHT17], note: 'By (44), $\mathrm{C}_0(f)=\Omega(n^3)$. The extra bit transfers this bound to both outputs.'}
+    - {measure: s, value: 'O(n)', refs: [Pabbaraju26], note: 'By (43), $\mathrm{s}(f)=O(n)$. Only the extra coordinate adds sensitivity, so $\mathrm{s}(g)=\mathrm{s}(f)+1$.'}
+  refs: [Pabbaraju26, BHT17]
+  see_also: [PabbarajuCubicSensitivity, UCmin, s]

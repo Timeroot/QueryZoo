@@ -1,4 +1,4 @@
-# Primary-source updates through October 22, 2026.
+# Primary-source updates through December 21, 2026.
 functions:
 - id: Champion
   name: Ben-David–Kothari championship function
@@ -408,6 +408,15 @@ functions:
     refs:
     - Pabbaraju26
     note: 'Appendix C: C⁰(F)≥3u C⁰(f)=Ω(n³).'
+  - {measure: C0, value: '\Omega(n^3)', refs: [Pabbaraju26], note: 'Equation (44) in Appendix C gives the lower bound on zero-inputs.'}
+  - {measure: UC, value: '\Omega(n^3)', refs: [Pabbaraju26, BHT17], note: 'An unambiguous cover on both sides gives certificates on zero-inputs.'}
+  - {measure: SP, value: '\Omega(n^3)', refs: [Pabbaraju26, BHT17], note: 'A monochromatic subcube containing a zero-input certifies its value.'}
+  - {measure: bs0, value: '\Omega(n^2)', refs: [Pabbaraju26, Nisan91], note: 'Apply $\mathrm{C}_0\le\mathrm{bs}_0\mathrm{s}_1$ as in [[BBGJKfn]] to (43) and (44).'}
+  - {measure: s0, value: 'O(n)', refs: [Pabbaraju26], note: 'At most the sensitivity in (43).'}
+  - {measure: s1, value: 'O(n)', refs: [Pabbaraju26], note: 'At most the sensitivity in (43).'}
+  - {measure: Inf, value: 'O(n)', refs: [Pabbaraju26], note: 'Average sensitivity is at most the maximum in (43).'}
+  - {measure: Inf1, value: 'O(n)', refs: [Pabbaraju26], note: 'For Boolean outputs this is average sensitivity up to normalization.'}
+  - {measure: MaxInf, value: 'O(n)', refs: [Pabbaraju26], note: 'At most the total influence. In fact, any individual influence is at most one.'}
   scale:
     var: n
 - id: OpenAINestedTournament
@@ -470,6 +479,25 @@ functions:
     Set $g=\mathrm{OR}_M\circ P_{9,1}$ and $F_m=g^{\circ m}$.
 
     All copies act on disjoint inputs. This is the fixed-seed family of Corollary 4.3.'
+- id: BHTTournament
+  name: Odd tournament from the tightness example for fractional block sensitivity
+  group: separating-total
+  kind: total
+  order: 107.5
+  arity: '$2k+1$ bits'
+  short: 'Attains $\mathrm{fbs}=2\,\mathrm{UC}_{\min}-1$ [BHT17, Theorem 9].'
+  definition: |
+    Use indices modulo $2k+1$. Accept if some bit $x_i$ is one and the preceding
+    $k$ bits are zero. Two different indices cannot both witness acceptance.
+    This is the example following the proof of Theorem 9 in [BHT17].
+  scale: {var: k}
+  values:
+    - {measure: s, value: '2k+1', refs: [BHT17], note: 'All singletons are sensitive at the all-zero input.'}
+    - {measure: bs, value: '2k+1', refs: [BHT17], note: 'The singletons already attain the arity.'}
+    - {measure: fbs, value: '2k+1', refs: [BHT17], note: 'The same singleton packing is optimal even fractionally.'}
+    - {measure: UCmin, value: 'k+1', refs: [BHT17], note: 'The terms give the upper bound. The lower bound follows from Theorem 9.'}
+  refs: [BHT17]
+  see_also: [UCmin, fbs, bs, s]
 - id: Prove2MeTournament
   name: Prove2Me’s refined tournament sensitivity family
   group: separating-total
@@ -498,6 +526,23 @@ functions:
     status; the zoo has not independently rebuilt the Lean proof. The statement gives arbitrarily large
     sensitivity and arbitrarily small exponent loss, not a loss-free endpoint inequality on every member
     of a prescribed one-parameter family.
+- id: Prove2MeDecFamily
+  name: Prove2Me sensitivity family (December 2026)
+  group: separating-total
+  kind: total
+  order: 108.5
+  short: 'Block sensitivity reaches exponent $2.144007-o(1)$ in sensitivity.'
+  definition: |
+    A sequence of total Boolean functions from the completed December 21
+    mission [Prove2MeDec26]. In the campaign convention,
+    $\mathrm{s}(f_j)\to\infty$ and
+    $\mathrm{bs}(f_j)\ge\mathrm{s}(f_j)^{2.144007-o(1)}$.
+  notes: |
+    For a fixed-power lower bound the relations use $2.144$, strictly below
+    the reported exponent. The October theorem [[Prove2MeTournament]] has a
+    separate entry with its own construction and parameters.
+  refs: [Prove2MeDec26]
+  see_also: [bs, s, fbs, RC, lambda, Prove2MeTournament, open-bs-vs-s]
 - id: ANDNotExactOne
   name: AND of complemented EXACT-ONE functions
   group: separating-total

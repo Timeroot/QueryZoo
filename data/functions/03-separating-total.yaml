@@ -91,7 +91,7 @@ functions:
   witnesses:
     - {of: [D, R0],   setting: total, statement: '$\mathrm{D} = \widetilde\Omega(\mathrm{R}_0^2)$, and $\mathrm{D}=O(\mathrm{R}_0^2)$, so this cell is **settled**. Refutes the Saks-Wigderson conjecture ($\mathrm{D}=O(\mathrm{R}_0^{1.33})$).', refs: [ABBLSS17]}
     - {of: [R0, R],   setting: total, statement: '$\mathrm{R}_0 = \widetilde\Omega(\mathrm{R}^2)$, matching $\mathrm{R}_0 = \widetilde O(\mathrm{R}^2)$. **Settled.**', refs: [ABBLSS17]}
-    - {of: [D, R],    setting: total, statement: '$\mathrm{D}=\widetilde\Omega(\mathrm{R}^2)$ against the upper bound $\mathrm{D}\le 27\mathrm{R}^3$.', refs: [ABBLSS17]}
+    - {of: [D, R],    setting: total, statement: '$\mathrm{D}=\widetilde\Omega(\mathrm{R}^2)$ against the upper bound $\mathrm{D}=O(\mathrm{R}^{2.94238})$ [Kothari26, Remark 6].', refs: [ABBLSS17, Kothari26]}
     - {of: [D, Q],    setting: total, statement: '$\mathrm{D} = \widetilde\Omega(\mathrm{Q}^4)$, matching $\mathrm{D}=O(\mathrm{Q}^4)$. **Settled.**', refs: [ABBLSS17, ABKRT21]}
     - {of: [D, adeg], setting: total, statement: '$\mathrm{D} = \widetilde\Omega(\widetilde{\deg}^4)$, matching $\mathrm{D}=O(\widetilde{\deg}^4)$. **Settled.**', refs: [ABBLSS17, ABKRT21]}
     - {of: [R0, Q],   setting: total, statement: '$\mathrm{R}_0 = \widetilde\Omega(\mathrm{Q}^3)$ against the upper bound $\mathrm{R}_0=O(\mathrm{Q}^4)$.', refs: [ABBLSS17]}
@@ -340,7 +340,8 @@ functions:
     weighted alphabet [BHT17, Thm 5] -- so its numbers are not merged into the
     table above. Feeding that family through the same amplification is what
     gives $\mathrm{C}=\Omega(\mathrm{s}^{2.22})$ [BHT17, Cor. 4]; it has since
-    been superseded by the cubic gap of [[BBGJKfn]].
+    been superseded by the cubic gap in [BBGJK21, Corollary 5] and the
+    log-free construction [[PabbarajuCubicSensitivity]] [Pabbaraju26, Corollary 1.3].
   witnesses:
     - {of: [D, s],  setting: total, statement: '$\mathrm{D} = \widetilde\Omega(\mathrm{s}^3)$ against the upper bound $\mathrm{D}=O(\mathrm{s}^6)$ (Huang + Midrijanis).', refs: [BHT17, Huang19, Midrijanis04]}
     - {of: [R0, s], setting: total, statement: '$\mathrm{R}_0 = \widetilde\Omega(\mathrm{s}^3)$.', refs: [BHT17]}
@@ -357,18 +358,16 @@ functions:
   order: 33
   kind: total
   arity: '$\widetilde\Theta(n^4)$ bits'
-  short: 'Sets the C row: $\mathrm{C}=\widetilde\Omega(\mathrm{s}^3)$, $\widetilde\Omega(\lambda^4)$, $\widetilde\Omega(\deg^2)$, $\widetilde\Omega(\widetilde{\deg}^3)$.'
+  short: 'The EAH construction separates $\mathrm{C}_0$ from $\mathrm{UC}_1$ quadratically up to logarithms.'
   definition: |
-    Comes from the resolution of the Alon-Saks-Seymour problem via unambiguous
-    DNFs: a total function whose certificate complexity is much larger than its
-    unambiguous certificate complexity, sensitivity, degree and spectral
-    sensitivity.
+    The total function obtained by applying the conversion of [BBGJK21, Section 5.1]
+    to the partial EAH function of Section 3.
   formal: |
     Two stages [BBGJK21]. First a *partial* function
     $\mathrm{Eah}_n\colon\{0,1\}^{O(n^2)}\to\{0,1,*\}$ with
     $\mathrm{C}(\mathrm{Eah}_n)\le\widetilde O(n)$ but a $*$-input $z$ at which
     both one-sided certificate complexities are $\ge\Omega(n^2)$ (this is their
-    "Puzzle II", solved by 2-colouring an intersecting hypergraph). Then a
+    "Puzzle II", using the hypergraph of Lemma 7). Then a
     cheat-sheet-style totalisation: take $k=\log N$ copies of the partial
     function, use their outputs to index one of $2^k$ array cells, and require
     that cell to hold identification numbers of certificates actually present
@@ -383,94 +382,55 @@ functions:
     note: '$n$ is the $\mathrm{Eah}_n$ parameter; the total function $g$ lives on $\widetilde\Theta(n^4)$ bits.'
   values:
     - {measure: C0, value: '\widetilde\Theta(n^2)', refs: [BBGJK21], note: 'Lower bound $\Omega(n^2)$ at the all-copies-are-$z$ input [BBGJK21, Claim 16]: a cheaper certificate can neither pin down the $\mathrm{Eah}$-values nor touch every array cell. Upper bound from $\mathrm{C}_0\le\mathrm{D}=\widetilde O(n^2)$.'}
-    - {measure: UCmin, value: '\widetilde\Theta(n)', refs: [BBGJK21], note: 'Upper: $\mathrm{UC}_{\min}\le\mathrm{UC}_1\le 3\,\mathrm{C}(\mathrm{Eah}_n)\log^2 N=\widetilde O(n)$ [BBGJK21, Claim 17] -- read one certificate per copy plus the whole indexed cell. Lower: $\mathrm{D}\le\mathrm{UC}_{\min}^2$ [BHT17] against $\mathrm{D}=\widetilde\Omega(n^2)$.'}
+    - {measure: UCmin, value: '\widetilde\Theta(n)', refs: [BBGJK21, BHT17], note: 'Upper: $\mathrm{UC}_{\min}\le\mathrm{UC}_1\le 3\,\mathrm{C}(\mathrm{Eah}_n)\log^2 N=\widetilde O(n)$ [BBGJK21, Claim 17] -- read one certificate per copy plus the whole indexed cell. Lower: $\mathrm{D}\le\mathrm{UC}_{\min}^2$ [BHT17] against $\mathrm{D}=\widetilde\Omega(n^2)$.'}
     - {measure: D,  value: '\widetilde\Theta(n^2)', note: 'Squeeze: $\mathrm{D}\ge\mathrm{C}_0=\widetilde\Omega(n^2)$ and $\mathrm{D}\le\mathrm{UC}_{\min}^2=\widetilde O(n^2)$ [BHT17]. So the quadratic $\mathrm{C}_0$-vs-$\mathrm{UC}_1$ gap is simultaneously a quadratic $\mathrm{D}$-vs-$\mathrm{UC}_{\min}$ gap, and both are optimal up to logs.'}
     - {measure: C,  value: '\widetilde\Theta(n^2)', note: 'Squeeze: $\mathrm{C}\ge\mathrm{C}_0$ and $\mathrm{C}\le\mathrm{D}$.'}
     - {measure: UC, value: '\widetilde\Theta(n^2)', note: 'Squeeze: $\mathrm{C}\le\mathrm{UC}\le\mathrm{D}$.'}
     - {measure: SP, value: '\widetilde\Theta(n^2)', note: 'Squeeze: $\mathrm{C}\le\mathrm{SP}\le\mathrm{D}$.'}
     - {measure: C1, value: '\widetilde O(n)', note: 'Squeeze: $\mathrm{C}_1\le\mathrm{UC}_1=\widetilde O(n)$. The recorded $\mathrm{C}_0$ is quadratically larger -- this is the unambiguous-DNF-vs-CNF-width statement of [BBGJK21, Thm 1], matching the folklore $\mathrm{C}_0\le\mathrm{UC}_1^2$.'}
     - {measure: deg, value: '\widetilde O(n)', refs: [BBGJK21], note: 'Summing the indicator polynomials of an unambiguous $1$-DNF represents $g$ exactly, so $\deg\le\mathrm{UC}_1=\widetilde O(n)$; against $\mathrm{C}=\widetilde\Omega(n^2)$ this is [BBGJK21, Cor. 4], improving the classical power-$1.63$ separation of [NW95].'}
-    - {measure: s,  value: '\widetilde\Theta(n^{2/3})', refs: [BBGJK21], note: 'The recorded witness is $\mathrm{C}=\widetilde\Omega(\mathrm{s}^3)$ with $\mathrm{C}=\widetilde\Theta(n^2)$, which gives $\mathrm{s}=\widetilde O(n^{2/3})$; and the separation is only *the* recorded $\mathrm{C}$-vs-$\mathrm{s}$ exponent if $\mathrm{s}$ is no smaller, so $\widetilde\Theta$. (The tempting shortcut $\mathrm{C}\le\mathrm{s}\cdot\mathrm{bs}\le\mathrm{s}^3$ is not available: $\mathrm{bs}\le\mathrm{s}^2$ is the *conjecture*; what [Huang19] proves is $\mathrm{bs}\le\mathrm{s}^4$.)'}
-    - {measure: bs, value: '\widetilde\Omega(n^{4/3})', putative: true, note: 'From Nisan''s $\mathrm{C}\le\mathrm{s}\cdot\mathrm{bs}$ [Nisan91] with $\mathrm{C}=\widetilde\Theta(n^2)$ and $\mathrm{s}=\widetilde\Theta(n^{2/3})$. No matching upper bound is available: that would need $\mathrm{bs}\le\mathrm{s}^2$, which is open -- [Huang19] gives only $\mathrm{bs}\le\mathrm{s}^4$. The ceiling here is the trivial $\mathrm{bs}\le\mathrm{C}=\widetilde O(n^2)$. If $\mathrm{bs}$ did sit at $\widetilde\Theta(n^{4/3})$ this family would also be an extremal $\mathrm{bs}=\widetilde\Theta(\mathrm{s}^2)$ example.'}
-    - {measure: fbs, value: '\widetilde\Omega(n^{4/3})', note: 'Squeeze: $\mathrm{fbs}\ge\mathrm{bs}$. The ceiling is $\mathrm{fbs}\le\mathrm{C}=\widetilde O(n^2)$.'}
-    - {measure: FC,  value: '\widetilde\Omega(n^{4/3})', note: 'Squeeze: $\mathrm{FC}=\mathrm{fbs}$ exactly.'}
-    - {measure: RC,  value: '\widetilde\Omega(n^{4/3})', note: 'Squeeze: $\mathrm{RC}=\Theta(\mathrm{fbs})$.'}
-    - {measure: CA,  value: '\widetilde\Omega(n^{4/3})', refs: [ABIKPS17], note: 'Squeeze: $\mathrm{CA}=\Theta(\mathrm{fbs})$ for total functions.'}
-    - {measure: R,   value: '\widetilde\Omega(n^{4/3})', note: 'Squeeze: $\mathrm{R}=\Omega(\mathrm{fbs})$; the ceiling is $\mathrm{R}\le\mathrm{D}=\widetilde\Theta(n^2)$.'}
+    - {measure: s, value: '\widetilde\Theta(n)', refs: [Nisan91, Kothari26, BHT17, BBGJK21], note: 'Use $\mathrm{C}\le\mathrm{s}\cdot\mathrm{bs}$ and the block sensitivity upper bound below.'}
+    - {measure: bs, value: '\widetilde\Theta(n)', refs: [Nisan91, Kothari26, BHT17, BBGJK21], note: 'Between $\sqrt{\mathrm{C}}$ and $\mathrm{fbs}\le 2\mathrm{UC}_{\min}-1$.'}
+    - {measure: fbs, value: '\widetilde\Theta(n)', refs: [BHT17, BBGJK21], note: 'Between $\mathrm{bs}$ and $2\mathrm{UC}_{\min}-1$ by Theorem 9 of [BHT17].'}
+    - {measure: FC, value: '\widetilde\Theta(n)', refs: [KKWY26, BHT17, BBGJK21], note: 'LP duality gives $\mathrm{FC}=\mathrm{fbs}$.'}
+    - {measure: RC, value: '\widetilde\Theta(n)', refs: [KKWY26, BHT17, BBGJK21], note: 'Theorem 5 of [KKWY26] gives $\mathrm{RC}=\Theta(\mathrm{fbs})$.'}
+    - {measure: R, value: '\widetilde\Omega(n)', refs: [Nisan91, Kothari26, BHT17, BBGJK21], note: 'Use $\mathrm{bs}\le 3\mathrm{R}$.'}
     - {measure: R0,  value: '\widetilde\Theta(n^2)', note: 'Squeeze: $\mathrm{C}\le\mathrm{R}_0\le\mathrm{D}$ and both ends are $\widetilde\Theta(n^2)$. A zero-error algorithm outputs a certificate, so certificate complexity is a lower bound on $\mathrm{R}_0$ even when it is far above $\mathrm{R}$.'}
-    - {measure: RS,  value: '\widetilde\Omega(n^{4/3})', refs: [BenDavidKothari18], note: 'The sabotage inequality runs the other way from what one might expect: $\mathrm{R}_\varepsilon\ge\overline{\mathrm{R}}_\varepsilon\ge(1-2\varepsilon)\mathrm{RS}$ [BenDavidKothari18, Thm 12], so $\mathrm{RS}=O(\mathrm{R})=\widetilde O(n^2)$ is the *ceiling*. The floor is $\mathrm{RS}\ge\mathrm{CG}^{\mathrm{pub}}\ge\mathrm{fbs}=\widetilde\Omega(n^{4/3})$, which happens to coincide with the recorded $\mathrm{R}$ floor.'}
-    - {measure: Q,   value: '\widetilde\Omega(n^{2/3})', note: 'Squeeze: $\mathrm{bs}=O(\mathrm{Q}^2)$ [BBCMdW01] with $\mathrm{bs}=\widetilde\Omega(n^{4/3})$. The ceiling is $\mathrm{Q}\le\mathrm{D}=\widetilde O(n^2)$.'}
-    - {measure: QC,  value: '\widetilde\Omega(n^{2/3})', note: 'Squeeze: $\mathrm{QC}=\Theta(\sqrt{\mathrm{fbs}})$.'}
-    - {measure: adeg, value: '\widetilde O(n^{2/3})', refs: [BBGJK21], note: 'From the recorded witness $\mathrm{C}=\widetilde\Omega(\widetilde{\deg}^3)$ against $\mathrm{C}=\widetilde\Theta(n^2)$. Matched from below by $\widetilde{\deg}=\Omega(\sqrt{\mathrm{bs}})=\widetilde\Omega(n^{2/3})$, so the value is in fact tight.'}
+    - {measure: Q, value: '\widetilde\Omega(\sqrt n)', refs: [BBCMdW01, BHT17, BBGJK21], note: 'Use $\mathrm{bs}=O(\mathrm{Q}^2)$.'}
+    - {measure: adeg, value: '\widetilde O(n)', refs: [BBGJK21], note: 'Bounded above by the degree of the sum of the disjoint term indicators.'}
     - {measure: Dna, value: '\widetilde\Omega(n^2)', note: 'Squeeze: $\mathrm{D}^{\mathrm{na}}\ge\mathrm{D}$; the ceiling is the arity $\widetilde\Theta(n^4)$.'}
-    - {measure: Rna, value: '\widetilde\Omega(n^{4/3})', note: 'Squeeze: $\mathrm{R}^{\mathrm{na}}\ge\mathrm{R}=\widetilde\Omega(n^{4/3})$.'}
+    - {measure: Rna, value: '\widetilde\Omega(n)', refs: [Nisan91, Kothari26, BHT17, BBGJK21], note: 'At least the adaptive randomized cost.'}
     - {measure: Cmin, value: '\widetilde O(n)', note: 'Squeeze: $\mathrm{C}_{\min}\le\mathrm{C}^1\le\mathrm{UC}_1=\widetilde O(n)$ -- every $1$-input is cheap to certify, and the hardness lives entirely on the $0$-side.'}
-    - {measure: bs0, value: '\widetilde\Omega(n^{4/3})', putative: true, note: 'Nisan''s refined bound $\mathrm{C}^0\le\mathrm{s}_1\cdot\mathrm{bs}_0$ [Nisan91] with $\mathrm{C}^0=\widetilde\Theta(n^2)$ and $\mathrm{s}_1\le\mathrm{s}=\widetilde\Theta(n^{2/3})$. This pins the large block sensitivity to the $0$-side, matching the fact that $\mathrm{C}^0$ rather than $\mathrm{C}^1$ is what is large.'}
-    - {measure: s0, value: '\widetilde O(n^{2/3})', note: 'Squeeze: $\mathrm{s}_0\le\mathrm{s}=\widetilde\Theta(n^{2/3})$.'}
-    - {measure: s1, value: '\widetilde O(n^{2/3})', note: 'Squeeze: $\mathrm{s}_1\le\mathrm{s}=\widetilde\Theta(n^{2/3})$.'}
-    - {measure: EC, value: '\widetilde\Omega(n^{4/3})', note: 'Squeeze: $\mathrm{EC}\ge\mathrm{fbs}=\widetilde\Omega(n^{4/3})$; the ceiling is $\mathrm{EC}\le\mathrm{C}=\widetilde\Theta(n^2)$. (The alternative route $\mathrm{R}_0=O(\mathrm{EC}^2)$ only gives $\widetilde\Omega(n)$.)'}
-    - {measure: CG, value: '\widetilde\Omega(n^2)', note: 'Squeeze: $\mathrm{R}_0=O(\mathrm{CG})$ against $\mathrm{R}_0=\widetilde\Theta(n^2)$; the ceiling is $\mathrm{CG}\le\mathrm{C}^0\mathrm{C}^1=\widetilde O(n^3)$.'}
-    - {measure: cbs, value: '\widetilde\Omega(n^{4/3})', note: 'For a Boolean function every input is critical and the solution function is forced, so $\mathrm{cbs}=\mathrm{bs}=\widetilde\Omega(n^{4/3})$ ([[cbs]] vs [[bs]]).'}
-    - {measure: psD, value: '\widetilde\Omega(n^{4/3})', note: 'For a Boolean function the canonical solution is forced to be $f$ itself, so $\mathrm{psD}=\mathrm{R}=\widetilde\Omega(n^{4/3})$.'}
-    - {measure: Rbar, value: '\widetilde\Omega(n^{4/3})', note: 'The distributional form of $\mathrm{R}$: $\overline{\mathrm{R}}=\Theta(\mathrm{R})=\widetilde\Omega(n^{4/3})$.'}
-    - {measure: Dmu, value: '\widetilde\Omega(n^{4/3})', note: 'Yao''s minimax: $\max_\mu\mathrm{D}^{\mu}=\Theta(\mathrm{R})=\widetilde\Omega(n^{4/3})$.'}
-    - {measure: QE, value: '\widetilde\Omega(n^{2/3})', note: 'Squeeze: $\mathrm{Q}_E\ge\mathrm{Q}=\widetilde\Omega(n^{2/3})$; the ceiling is $\mathrm{Q}_E\le\mathrm{D}=\widetilde\Theta(n^2)$.'}
-    - {measure: Q0, value: '\widetilde\Omega(n^{2/3})', note: 'Squeeze: $\mathrm{Q}\le\mathrm{Q}_0\le\mathrm{Q}_E$.'}
-    - {measure: Advpm, value: '\widetilde\Omega(n^{2/3})', refs: [Reichardt11], note: 'Squeeze: $\mathrm{Adv}^{\pm}=\Theta(\mathrm{Q})$.'}
-    - {measure: gamma2, value: '\widetilde\Omega(n^{2/3})', refs: [LMRSS11], note: 'Squeeze: the approximate $\gamma_2$ norm is the factorisation-norm form of $\mathrm{Adv}^{\pm}=\Theta(\mathrm{Q})$.'}
-    - {measure: MAdv, value: '\widetilde\Omega(n^{2/3})', note: 'Squeeze: $\mathrm{MAdv}=\Theta(\mathrm{Q})$.'}
-    - {measure: odeg, value: '\widetilde O(n^{2/3})', note: 'Squeeze: $\widetilde{\deg}_+\le\widetilde{\deg}=\widetilde O(n^{2/3})$, inheriting the caveat on the $\widetilde{\deg}$ line.'}
-    - {measure: sdeg, value: '\widetilde O(n^{2/3})', note: 'Squeeze: $\mathrm{sdeg}\le\widetilde{\deg}_+\le\widetilde{\deg}=\widetilde O(n^{2/3})$, inheriting the caveat on the $\widetilde{\deg}$ line.'}
-    - {measure: Inf, value: '\widetilde O(n^{2/3})', note: 'Squeeze: $\mathrm{I}(f)\le\mathrm{s}(f)=\widetilde\Theta(n^{2/3})$. Against $\mathrm{C}=\widetilde\Theta(n^2)$ this makes the family a cubic $\mathrm{C}$-vs-$\mathrm{I}$ example, mirroring its record $\mathrm{C}$-vs-$\mathrm{s}$ gap.'}
-    - {measure: Inf1, value: '\widetilde O(n^{2/3})', note: 'For a Boolean-valued function the $L_1$ and $L_2$ influences coincide coordinate by coordinate, so $\mathrm{I}^{1}=\mathrm{I}=\widetilde O(n^{2/3})$.'}
-    - {measure: MaxInf, value: '\widetilde O(n^{2/3})', note: 'A maximum is at most a sum, so $\mathrm{MaxInf}\le\mathrm{I}\le\mathrm{s}=\widetilde\Theta(n^{2/3})$. Against $\mathrm{C}=\widetilde\Theta(n^2)$ this is a cubic $\mathrm{C}$-vs-$\mathrm{MaxInf}$ gap.'}
-    - {measure: bs1, value: '\widetilde O(n)', note: 'Squeeze: $\mathrm{bs}_1\le\mathrm{C}^1\le\mathrm{UC}_1=\widetilde O(n)$. Read against the recorded $\mathrm{bs}_0=\widetilde\Omega(n^{4/3})$ this makes the block sensitivity of this family genuinely one-sided: all of it lives on the $0$-inputs, exactly like $\mathrm{C}$.'}
-    - {measure: R1, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', note: 'Squeeze: $\mathrm{R}\le\mathrm{R}^1\le\mathrm{R}_0$, i.e. between $\widetilde\Omega(n^{4/3})$ and $\widetilde\Theta(n^2)$.'}
-    - {measure: chi, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [Li18], note: 'Floor $\chi=\Omega(\mathrm{bs})=\widetilde\Omega(n^{4/3})$ [Li18] (the alternative $\chi=\Omega(\sqrt{\mathrm{R}})$ only gives $\widetilde\Omega(n^{2/3})$); ceiling $\chi=O(\mathrm{R})=\widetilde O(n^2)$.'}
-    - {measure: chibar, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [GLSS19], note: 'Squeezed along $\mathrm{RS}\lesssim\bar\chi\lesssim\mathrm{LR}\lesssim\mathrm{R}$ [GLSS19] between $\mathrm{RS}=\widetilde\Omega(n^{4/3})$ and $\mathrm{R}=\widetilde O(n^2)$.'}
-    - {measure: LR, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', note: 'Squeezed between $\bar\chi=\widetilde\Omega(n^{4/3})$ and $\mathrm{R}=\widetilde O(n^2)$.'}
-    - {measure: Rstar, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', note: 'Squeezed between $\mathrm{LR}=\widetilde\Omega(n^{4/3})$ and $\mathrm{R}=\widetilde O(n^2)$; the quantum floor $\mathrm{R}^*=\Omega(\mathrm{Q})=\widetilde\Omega(n^{2/3})$ is weaker.'}
-    - {measure: Np, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [FRPU94], note: 'Squeeze: $\mathrm{R}\le\mathrm{N}_p=O(\mathrm{R}\log\mathrm{R})$, so the noisy model inherits the whole $\mathrm{R}$ range $[\widetilde\Omega(n^{4/3}),\widetilde O(n^2)]$.'}
-    - {measure: robustQ, value: '\widetilde\Omega(n^{2/3}),\ \widetilde O(n^2)', refs: [BNRdW05], note: 'Squeeze: $\mathrm{Q}\le\mathrm{Q}^{\mathrm{rob}}=O(\mathrm{Q}\log\mathrm{Q})$ [BNRdW05], inheriting the $\mathrm{Q}$ range.'}
-    - {measure: CGpub, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [ABIKPS17], note: 'The public-coin certificate game value collapses to $\Theta(\mathrm{CA})=\Theta(\mathrm{fbs})$ for total functions [ABIKPS17], whose recorded range is $[\widetilde\Omega(n^{4/3}),\widetilde O(n^2)]$; independently $\mathrm{CG}^{\mathrm{pub}}\le\mathrm{C}=\widetilde\Theta(n^2)$.'}
-    - {measure: CGns, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [ABIKPS17], note: 'Same collapse: $\mathrm{CG}^{\mathrm{ns}}=\Theta(\mathrm{CA})=\Theta(\mathrm{fbs})$.'}
-    - {measure: CGstar, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [ABIKPS17], note: 'Same collapse: entangled certificate games are $\Theta(\mathrm{CA})=\Theta(\mathrm{fbs})$.'}
-    - {measure: prt, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [JainKlauck10], note: 'Floor $\mathrm{prt}_\varepsilon\ge\mathrm{RC}+\log\varepsilon=\widetilde\Omega(n^{4/3})$; ceiling $\mathrm{prt}_\varepsilon\le 2\mathrm{R}_\varepsilon=\widetilde O(n^2)$ [JainKlauck10, Thm 3.1].'}
-    - {measure: rprt, value: '\widetilde\Omega(n^{4/3}),\ \widetilde O(n^2)', refs: [JainKlauck10], note: 'The $\mathrm{RC}$ floor survives the relaxation and $\mathrm{rprt}\le\mathrm{prt}$, so the $\mathrm{prt}$ range carries over unchanged.'}
-    - {measure: Adv, value: '\widetilde\Omega(n^{2/3}),\ \widetilde O(n^{3/2})', refs: [Ambainis02], note: 'Floor $\mathrm{bs}\le\mathrm{Adv}^2$ [Ambainis02] with $\mathrm{bs}=\widetilde\Omega(n^{4/3})$. Ceiling: the certificate barrier $\mathrm{Adv}\le\sqrt{\mathrm{C}^0\mathrm{C}^1}=\sqrt{\widetilde\Theta(n^2)\cdot\widetilde O(n)}=\widetilde O(n^{3/2})$. The strong asymmetry of the certificate complexities is what makes the barrier bite here.'}
-    - {measure: cjdeg, value: '\widetilde\Omega(n^{2/3}),\ \widetilde O(n^2)', note: 'Floor $\mathrm{cjdeg}\ge\widetilde{\deg}=\widetilde\Theta(n^{2/3})$; ceiling $\mathrm{cjdeg}\le\mathrm{D}=\widetilde\Theta(n^2)$, since a depth-$\mathrm{D}$ decision tree is an exact conical junta of width $\mathrm{D}$.'}
+    - {measure: bs0, value: '\widetilde\Theta(n)', refs: [BBGJK21, BHT17, Nisan91], note: 'At a hardest zero-input, take a maximal disjoint packing of minimal sensitive blocks. Their union certifies the input. By minimality every bit of a flipped block is sensitive at the resulting one-input. Thus $\mathrm{C}_0\le\mathrm{bs}_0\mathrm{s}_1$.'}
+    - {measure: bs1, value: '\widetilde O(n)', refs: [BBGJK21, BHT17], note: 'At most the block sensitivity.'}
+    - {measure: Inf, value: '\widetilde O(n)', refs: [BBGJK21, BHT17], note: 'Average sensitivity is at most maximum sensitivity.'}
+    - {measure: Inf1, value: '\widetilde O(n)', refs: [BBGJK21, BHT17], note: 'For a Boolean function this is the same influence up to normalization.'}
+    - {measure: MaxInf, value: '\widetilde O(n)', refs: [BBGJK21, BHT17], note: 'Each coordinate influence is at most the total influence.'}
+    - {measure: s0, value: '\widetilde O(n)', refs: [BBGJK21, BHT17], note: 'At most the sensitivity.'}
+    - {measure: s1, value: '\widetilde O(n)', refs: [BBGJK21, BHT17], note: 'At most the sensitivity.'}
+    - {measure: sdeg, value: '\widetilde O(n)', refs: [BBGJK21], note: 'An exact polynomial also gives a sign polynomial after recentering.'}
     - {measure: rdeg, value: '\widetilde O(n)', note: 'Squeeze: $\mathrm{rdeg}=\max\{\mathrm{ndeg}(f),\mathrm{ndeg}(\bar f)\}\le\deg=\widetilde O(n)$. Against $\mathrm{C}=\widetilde\Theta(n^2)$ this inherits the $\mathrm{C}$-vs-$\deg$ quadratic gap.'}
     - {measure: ndeg, value: '\widetilde O(n)', note: 'Squeeze: $\mathrm{ndeg}\le\min\{\mathrm{C}^1,\deg\}=\widetilde O(n)$; here the two bounds happen to agree, both coming from $\mathrm{UC}_1$.'}
     - {measure: NQ, value: '\widetilde O(n)', note: 'Squeeze: $\mathrm{NQ}=\lceil\mathrm{ndeg}/2\rceil=\widetilde O(n)$.'}
-    - {measure: ardeg, value: '\widetilde O(n^{2/3})', note: 'Squeeze: $\mathrm{rdeg}_{1/3}\le\min\{\mathrm{rdeg},\widetilde{\deg}\}=\widetilde O(n^{2/3})$.'}
-    - {measure: PostQ, value: '\widetilde O(n^{2/3})', refs: [MahadevdeWolf15], note: 'Squeeze: $\mathrm{PostQ}_\varepsilon=\Theta(\mathrm{rdeg}_\varepsilon)$ [MahadevdeWolf15] applied to the $\mathrm{ardeg}$ line. Against $\mathrm{C}=\widetilde\Theta(n^2)$ this is a cubic $\mathrm{C}$-vs-$\mathrm{PostQ}$ gap.'}
+    - {measure: ardeg, value: '\widetilde O(n)', refs: [BBGJK21], note: 'The exact polynomial is feasible with denominator one.'}
+    - {measure: PostQ, value: '\widetilde O(n)', refs: [MahadevdeWolf15, BBGJK21], note: 'Apply the approximate rational degree characterization.'}
     - {measure: deg2, value: '\widetilde O(n)', note: 'The exact multilinear representation over $\mathbb{R}$ has integer coefficients, so reducing mod $2$ gives $\deg_2\le\deg=\widetilde O(n)$.'}
     - {measure: degp, value: '\widetilde O(n)', note: 'Same integrality argument as the $\deg_2$ line, for every prime $p$.'}
     - {measure: D_size, value: '\widetilde\Omega(n^2)', note: 'Squeeze: $\mathrm{D}\le\mathrm{DTsize}-1$ with $\mathrm{D}=\widetilde\Theta(n^2)$. The stronger $\mathrm{DTsize}\ge 2^{\mathrm{rank}}$ route is unavailable: $\mathrm{C}_{\min}=\widetilde O(n)$ is only an upper bound, so $\mathrm{rank}$ has no recorded floor.'}
   witnesses:
-    - {of: [C, s],      setting: total, statement: '$\mathrm{C} = \widetilde\Omega(\mathrm{s}^3)$; upper bound $\mathrm{C}\le \mathrm{s}\cdot\mathrm{bs} \le 2\mathrm{s}^5$.', refs: [BBGJK21]}
-    - {of: [C, lambda], setting: total, statement: '$\mathrm{C} = \widetilde\Omega(\lambda^4)$; upper bound $\mathrm{C}\le\mathrm{D}=O(\lambda^6)$.', refs: [BBGJK21]}
-    - {of: [C, deg],    setting: total, statement: '$\mathrm{C} = \widetilde\Omega(\deg^2)$; upper bound $\mathrm{C}\le\mathrm{D}=O(\deg^3)$.', refs: [BBGJK21]}
-    - {of: [C, adeg],   setting: total, statement: '$\mathrm{C} = \widetilde\Omega(\widetilde{\deg}^3)$; upper bound $\mathrm{C}\le\mathrm{D}=O(\widetilde{\deg}^4)$.', refs: [BBGJK21]}
+    - {of: [C, deg], setting: total, statement: '$\mathrm{C}=\widetilde\Omega(\deg^2)$ by Corollary 4.', refs: [BBGJK21]}
   notes: |
-    **Why no $\lambda$ value is recorded.** It is tempting to read
-    $\lambda = \widetilde O(\sqrt n)$ off the $\mathrm{C}=\widetilde\Omega(\lambda^4)$
-    witness, exactly as the $\widetilde{\deg}$ and $\mathrm{s}$ values are read off
-    theirs. But the four separations above are the four cells of the
-    $\mathrm{C}$ row of [BBGJK21], and nothing in the statement forces them to be
-    witnessed by *one* function. If they were, then $\lambda=\widetilde O(\sqrt n)$
-    together with the (solid) $\mathrm{bs}=\widetilde\Omega(n^{4/3})$ below would give
-    $\mathrm{bs}=\widetilde\Omega(\lambda^{8/3})$ -- a power $2.67$, comfortably past
-    the best known $\mathrm{bs}$-vs-$\lambda$ separation of $\lambda^{2.127}$
-    (see [[MeiburgTournament]]). A record that cheap would not have gone unnoticed,
-    so the honest reading is that the $\mathrm{C}$-vs-$\mathrm{s}$ and
-    $\mathrm{C}$-vs-$\lambda$ cells come from different constructions in the paper,
-    and $\lambda$ for *this* function stays blank until the construction is
-    transcribed. The same caution applies, more weakly, to reading the
-    $\deg$ and $\widetilde{\deg}$ values off their witnesses.
-  refs: [BBGJK21]
-  see_also: [C, UC, s, BHTfn, MeiburgTournament]
-  todo: 'Transcribe the construction from [BBGJK21], and in particular settle which of the four $\mathrm{C}$-row separations are witnessed by the same function.'
+    Claims 16 and 17 concern this totalization. Theorem 9 of [BHT17] implies
+    $\mathrm{bs}\le\mathrm{fbs}\le 2\mathrm{UC}_{\min}-1=\widetilde O(n)$.
+    Together with $\mathrm{C}=\widetilde\Theta(n^2)$ and
+    $\mathrm{C}\le\mathrm{s}\cdot\mathrm{bs}$ [Kothari26, Eq. (5)], this forces both
+    $\mathrm{s}$ and $\mathrm{bs}$ to be $\widetilde\Theta(n)$.
+
+    Corollary 5 of [BBGJK21] uses an additional transformation from [BHT17].
+    Corollary 6 uses the Hex construction of Section 4. Their sensitivity and
+    approximate-degree bounds belong to those separate families.
+  refs: [BBGJK21, BHT17, Nisan91, Kothari26, KKWY26]
+  see_also: [C, UC, UCmin, fbs, s, BHTfn, PabbarajuCubicSensitivity, PabbarajuQuartic]
 
 - id: GSSfn
   name: Gilmer-Saks-Srinivasan functions

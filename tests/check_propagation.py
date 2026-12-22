@@ -1,4 +1,4 @@
-"""Known upper bounds must survive exact equivalences and downstream chains."""
+"""Check propagated upper bounds and separations from recorded witnesses."""
 
 
 def run(ctx):
@@ -25,6 +25,28 @@ def run(ctx):
         require(b, a, setting, 1)
 
     require("D", "UCmin", "total", 2)
+    # Total-function bounds and their consequences for the matrix.
+    for mid in ("D", "QE"):
+        require(mid, "R", "total", 2.94238)
+    for mid in ("R", "R0"):
+        require("deg", mid, "total", 1.94238)
+    require("bs", "rdeg", "total", 3)
+    for mid in ("fbs", "RC", "bs", "s", "lambda", "deg", "adeg", "rdeg", "sdeg"):
+        require(mid, "UCmin", "total", 1)
+        # Mixing different witnesses in one family used to yield 4/3 here.
+        lower = z.best.get((mid, "UCmin"), {}).get("total", {}).get("lo")
+        if lower and lower["exp"] > 1 + 1e-8:
+            ctx.bad(f"{mid} vs UCmin: superlinear separation contradicts linear bound")
+            ok = False
+
+    # XOR with a fresh bit transfers the certificate lower bound to both sides.
+    for mid, exp in (("R", 2), ("Q", 4), ("lambda", 4), ("adeg", 4),
+                     ("deg", 2), ("s", 3)):
+        lower = z.best.get(("UCmin", mid), {}).get("total", {}).get("lo")
+        if not lower or lower["exp"] < exp - 1e-8:
+            ctx.bad(f"UCmin vs {mid}: expected a lower exponent of at least {exp}")
+            ok = False
+
     checked = 0
     for mid in z.measure:
         # Every bounded total sensitivity cell has a corresponding bounded

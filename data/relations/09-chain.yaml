@@ -192,7 +192,7 @@ relations:
       conf: high
   notes: |
     The interesting direction is the reverse one, $\mathrm{D}$ in terms of
-    $\mathrm{R}$, where the exponent is between 2 and 3.
+    $\mathrm{R}$, where the exponent lies in $[2,2.94238]$ [Kothari26, Remark 6].
   see_also: [R, D, R0]
 
 - from: Q

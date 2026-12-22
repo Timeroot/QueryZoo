@@ -61,6 +61,14 @@ relations:
   setting: total
   status: gap
   upper:
+    - stmt: '\mathrm{D}(f) = O(\mathrm{R}(f)^{2.94238})'
+      form: {exp: 2.94238, kind: const}
+      refs: [Kothari26]
+      note: |
+        Theorem 1 with the parameters of Remark 6. Combine
+        $\mathrm{D}\le\mathrm{bs}\cdot\deg$ and $\mathrm{bs}\le 3\mathrm{R}$
+        with the subquadratic degree bound in Theorem 2 and Remark 6.
+      conf: high
     - stmt: '\mathrm{D}(f) \le 27\,\mathrm{R}(f)^3'
       form: {exp: 3, kind: const}
       refs: [Nisan91, BdW02]
@@ -75,16 +83,12 @@ relations:
       form: {exp: 2, kind: tilde}
       witness: pointer
       refs: [ABBLSS17]
-      note: 'Quadratic; whether the truth is $2$ or $3$ is a long-standing open problem.'
+      note: 'The pointer family gives a quadratic separation up to logarithmic factors.'
       conf: high
   notes: |
-    The gap $[2,3]$ has been open since Nisan 1991 -- see [[open-D-vs-R]]. Note
-    the constant $27$ is not believed to be optimal either; for **monotone**
-    $f$, $\mathrm{D}(f) = O(\mathrm{R}(f)^2)$ [BdW02, Cor. 6]. The two
-    neighbouring error models are *settled* at exponent $2$: $\mathrm{R}_0$ by
-    the cell below, and $\mathrm{R}^1$ by $\mathrm{D} = O((\mathrm{R}^1)^2)$
-    [Nisan91], tight on the same pointer functions. Bounded two-sided error is
-    the only one of the three still open.
+    The exponent lies in $[2,2.94238]$ [Kothari26, Remark 6].
+    Whether a quadratic simulation up to logarithms holds is [[open-D-vs-R]].
+    The zero-error and one-sided variants have exponent $2$ [ABBLSS17, Nisan91].
   see_also: [R, D, R1, pointer, monotone, open-D-vs-R]
 
 # ------------------------------------------------------ D vs R0 (total)
@@ -120,9 +124,7 @@ relations:
       refs: [Nisan91, ABBLSS17]
       note: |
         Nisan's quadratic simulation of *one-sided* error, quoted in the
-        introduction of [ABBLSS17]. It is the one-sided analogue of
-        $\mathrm{D} = O(\mathrm{R}_0^2)$ and, unlike the two-sided
-        $\mathrm{D} \le 27\mathrm{R}^3$, it is known to be tight.
+        introduction of [ABBLSS17]. The exponent is tight up to logarithms.
       conf: high
   lower:
     - stmt: '\mathrm{D}(f_n) = \widetilde\Omega\big(\mathrm{R}^{1}(f_n)^2\big)'
@@ -132,9 +134,8 @@ relations:
       note: 'The variant $g_{m,m}$, whose $\widetilde O(\sqrt n)$ algorithm is one-sided [ABBLSS17, Thm 12].'
       conf: high
   notes: |
-    Settled up to $n^{o(1)}$. Worth reading against [[open-D-vs-R]]: allowing
-    error on *both* sides is the only thing that keeps the deterministic
-    simulation at a cube rather than a square.
+    The quadratic simulation is tight up to logarithms.
+    For two-sided error see [[open-D-vs-R]].
   see_also: [D, R1, R, R0, pointer, open-D-vs-R]
 
 # ----------------------------------------------------- R0 vs R (total)
@@ -344,15 +345,16 @@ relations:
       note: The recorded decimal exponent is strictly below the exact endpoint $\alpha=\frac{\log(14055^8)}{\log(3738277295413674)}=2.1308255793978239\ldots$.
         The source supplies every ε>0 and arbitrarily large sensitivity; choose a fixed ε small enough.
         Direct separation.
+    - stmt: '\mathrm{bs}(f_j)=\Omega(\mathrm{s}(f_j)^{2.144})'
+      refs: [Prove2MeDec26]
+      witness: Prove2MeDecFamily
+      note: 'The December 21 mission gives $2.144007-o(1)$. Every fixed smaller exponent holds eventually.'
+      form: {exp: 2.144, kind: const}
+      conf: high
   notes: |
-    **The sensitivity-vs-block-sensitivity question** now has a superquadratic
-    lower bound. [OpenAISensitivity26] refutes every universal quadratic bound;
-    [Prove2MeSensitivity26] improves the lower endpoint to
-    $2.1308255793978239\ldots$. The quartic universal upper bound remains.
-    The exact source statement is $\mathrm{bs}\ge\mathrm{s}^{\alpha-\varepsilon}$
-    for every $\varepsilon>0$ and arbitrarily large sensitivity. The displayed
-    decimal exponent is rounded down to give a fixed-power separation.
-    See [[open-bs-vs-s]] for the exact endpoint and its quantifiers.
+    [OpenAISensitivity26] refuted the quadratic bound. [Prove2MeDec26]
+    reports an exponent of $2.144007-o(1)$ with sensitivity tending to infinity.
+    See [[open-bs-vs-s]] for the full statement.
   see_also: [s, bs, Rubinstein, open-bs-vs-s]
 
 # ------------------------------------------------- bs vs R, s vs R etc.
