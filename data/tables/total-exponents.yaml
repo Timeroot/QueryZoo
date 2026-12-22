@@ -45,7 +45,7 @@ shading: >
   settled Fortnow's question on whether rational degree is polynomially related
   to the other measures. Every entry in the column now descends from that
   bound, or from the sharper $\widetilde O(\mathrm{rdeg}^3)$ available for
-  $\deg$ and $\mathrm{s}$; none of them is yet tight.
+  $\deg$, $\mathrm{bs}$ and $\mathrm{s}$; none of them is yet tight.
 
 # Column (and row) order, by measure id.
 axis: [D, R0, R, C, RC, bs, s, lambda, QE, deg, Q, adeg, rdeg]
@@ -80,7 +80,7 @@ cells:
   # ---------------------------------------------------------------- D
   D:
     R0:     {a: 2,   b: 2, tight: true,  refs: [ABBLSS17]}
-    R:      {a: 2,   b: 3, tight: false, refs: [ABBLSS17], note: '$\mathrm{D}=O(\mathrm{R}^3)$ is Nisan; the separation is the pointer function.'}
+    R:      {a: 2, b: 2.94238, tight: false, w: pointer, refs: [ABBLSS17, Kothari26], note: 'Upper bound from Theorem 1 and Remark 6 of [Kothari26].'}
     C:      {a: 2,   b: 2, tight: true,  w: ANDOR}
     RC:     {a: 2,   b: 3, tight: false, w: ANDOR}
     bs:     {a: 2,   b: 3, tight: false, w: ANDOR, note: 'Upper bound: $\mathrm{D}\le \mathrm{bs}\cdot\deg \le 2\,\mathrm{bs}^3$ [Midrijanis04, NS94]; $\mathrm{D}\ge \mathrm{bs}^2$ already for $\wedge\circ\vee$.'}
@@ -144,8 +144,10 @@ cells:
     R:      {a: 1,   b: 1, tight: true, w: PARITY}
     C:      {a: 1,   b: 1, tight: true, w: PARITY}
     bs:     {a: 1.5, b: 2, tight: false, refs: [GSS16]}
-    s: {a: 2.130825579397823, b: 4, tight: false, w: Prove2MeTournament, refs: [Prove2MeSensitivity26, OpenAISensitivity26, Huang19], note: Exact lower endpoint α=log(14055^8)/log(3738277295413674)=2.1308255793978239…; the numeric exponent is rounded down. Source gives arbitrary ε loss and unbounded sensitivity. Via bs≤fbs=Θ(RC) and λ≤s.}
-    lambda: {a: 2.130825579397823, b: 4, tight: false, w: Prove2MeTournament, refs: [Prove2MeSensitivity26, OpenAISensitivity26, Huang19], note: Exact lower endpoint α=log(14055^8)/log(3738277295413674)=2.1308255793978239…; the numeric exponent is rounded down. Source gives arbitrary ε loss and unbounded sensitivity. Via bs≤fbs=Θ(RC) and λ≤s.}
+    s: {a: 2.144007, b: 4, tight: false, w: Prove2MeDecFamily, refs: [Prove2MeDec26, BHT17, KKWY26, NS94, Huang19], own: true,
+             own_note: 'The December 21 campaign bound allows an $o(1)$ loss in the exponent. Use $\mathrm{bs}\le\mathrm{fbs}$ and $\mathrm{fbs}=\Theta(\mathrm{RC})$.'}
+    lambda: {a: 2.144007, b: 4, tight: false, w: Prove2MeDecFamily, refs: [Prove2MeDec26, BHT17, KKWY26, ABKRT21, NS94, Huang19], own: true,
+             own_note: 'The December 21 campaign bound allows an $o(1)$ loss in the exponent. Use $\mathrm{bs}\le\mathrm{fbs}$ and $\mathrm{fbs}=\Theta(\mathrm{RC})$, together with $\lambda\le\mathrm{s}$.'}
     QE:     {a: 1.15, b: 2, tight: false, refs: [Ambainis13]}
     deg:    {a: 1.63, b: 2, tight: false, refs: [NisanWigderson95], note: '$1.63 = \log 6/\log 3 = 1.6309\ldots$, from iterating Kushilevitz'' $6$-variable function ($\mathrm{D}=6$, $\deg=3$), reported in [NisanWigderson95].'}
     Q:      {a: 2,   b: 2, tight: true,  w: AND}
@@ -159,13 +161,14 @@ cells:
     R:      {a: 1,   b: 1, tight: true, w: PARITY}
     C:      {a: 1,   b: 1, tight: true, w: PARITY}
     RC:     {a: 1,   b: 1, tight: true, w: PARITY}
-    s: {a: 2.130825579397823, b: 4, tight: false, w: Prove2MeTournament, refs: [Prove2MeSensitivity26, OpenAISensitivity26, Huang19], note: Exact lower endpoint α=log(14055^8)/log(3738277295413674)=2.1308255793978239…; the numeric exponent is rounded down. Source gives arbitrary ε loss and unbounded sensitivity. Universal quadratic bound refuted.}
-    lambda: {a: 2.130825579397823, b: 4, tight: false, w: Prove2MeTournament, refs: [Prove2MeSensitivity26, OpenAISensitivity26, Huang19], note: Exact lower endpoint α=log(14055^8)/log(3738277295413674)=2.1308255793978239…; the numeric exponent is rounded down. Source gives arbitrary ε loss and unbounded sensitivity. Via bs≤fbs=Θ(RC) and λ≤s.}
+    s: {a: 2.144007, b: 4, tight: false, w: Prove2MeDecFamily, refs: [Prove2MeDec26, NS94, Huang19], note: 'The December 21 campaign bound allows an $o(1)$ loss in the exponent.'}
+    lambda: {a: 2.144007, b: 4, tight: false, w: Prove2MeDecFamily, refs: [Prove2MeDec26, ABKRT21, NS94, Huang19], own: true,
+             own_note: 'The December 21 campaign bound allows an $o(1)$ loss in the exponent. Use $\lambda\le\mathrm{s}$.'}
     QE:     {a: 1.15, b: 2, tight: false, refs: [Ambainis13]}
     deg:    {a: 1.63, b: 2, tight: false, refs: [NisanWigderson95]}
     Q:      {a: 2,   b: 2, tight: true, w: AND}
     adeg:   {a: 2,   b: 2, tight: true, w: AND}
-    rdeg:   {a: 2,   b: 4, tight: false, w: ANDEH, refs: [KKWY26, IJKKKSWW23], note: 'Through $\mathrm{D}\le16\,\mathrm{rdeg}^4$ [KKWY26].'}
+    rdeg:   {a: 2, b: 3, tight: false, w: ANDEH, refs: [KKWY26, IJKKKSWW23], note: 'Corollary 4, equation (54) of [KKWY26] gives $\mathrm{bs} = \widetilde O(\mathrm{rdeg}^3)$.'}
 
   # ---------------------------------------------------------------- s
   s:
@@ -180,7 +183,7 @@ cells:
     deg:    {a: 1.63, b: 2, tight: false, refs: [NisanWigderson95]}
     Q:      {a: 2, b: 2, tight: true, w: AND}
     adeg:   {a: 2, b: 2, tight: true, w: AND}
-    rdeg:   {a: 2, b: 3, tight: false, w: ANDEH, refs: [KKWY26, IJKKKSWW23], note: 'Upper bound: $\mathrm{s}=\widetilde O(\mathrm{rdeg}^3)$ [KKWY26, Cor. 4] -- one of the two cells where the restriction trick removes the $\log n$ of Theorem 8.'}
+    rdeg:   {a: 2, b: 3, tight: false, w: ANDEH, refs: [KKWY26, IJKKKSWW23], note: 'Upper bound: $\mathrm{s}=\widetilde O(\mathrm{rdeg}^3)$ [KKWY26, Cor. 4] -- one of the cells where the restriction trick removes the $\log n$ of Theorem 8.'}
 
   # ---------------------------------------------------------------- lambda
   lambda:
@@ -201,8 +204,10 @@ cells:
   # ---------------------------------------------------------------- QE
   QE:
     D:      {a: 1,    b: 1, tight: true,  w: PARITY}
-    R0:     {a: 1.33, b: 2, tight: false, w: NANDtree, note: 'Balanced NAND-tree on $N$ leaves: $\mathrm{Q}_E = \deg = N$ while $\mathrm{R}_0=\Theta(N^{0.7537})$, and $1/0.7537 = 1.327\ldots$'}
-    R:      {a: 1.33, b: 3, tight: false, w: NANDtree}
+    R0:     {a: 1.3267, b: 2, tight: false, w: NANDtree, refs: [SaksWigderson86, BBCMdW01, ABBLSS17], own: true,
+             own_note: 'The balanced NAND tree has $\deg=N$ and $\mathrm{Q}_E\ge\deg/2$. For the upper bound use $\mathrm{Q}_E\le\mathrm{D}\le\mathrm{R}_0^2$.'}
+    R:      {a: 1.3267, b: 2.94238, tight: false, w: NANDtree, refs: [SaksWigderson86, Santha95, BBCMdW01, Kothari26], own: true,
+             own_note: 'Use $\mathrm{Q}_E\le\mathrm{D}$ with Remark 6 of [Kothari26]. On the NAND tree $\mathrm{Q}_E\ge\deg/2$.'}
     C:      {a: 2,    b: 2, tight: true,  w: ANDOR}
     RC:     {a: 2,    b: 3, tight: false, w: ANDOR}
     bs:     {a: 2,    b: 3, tight: false, w: ANDOR}
@@ -216,8 +221,9 @@ cells:
   # ---------------------------------------------------------------- deg
   deg:
     D:      {a: 1,    b: 1, tight: true,  w: PARITY}
-    R0:     {a: 1.33, b: 2, tight: false, w: NANDtree}
-    R:      {a: 1.33, b: 2, tight: false, w: NANDtree, note: 'Upper bound: $\deg = O(\widetilde{\deg}^2)$ [ABKRT21] and $\widetilde{\deg} = O(\mathrm{R})$.'}
+    R0:     {a: 1.3267, b: 1.94238, tight: false, w: NANDtree, refs: [SaksWigderson86, Kothari26, BdW02], own: true,
+             own_note: 'Use Remark 6 of [Kothari26] and $\mathrm{R}=O(\mathrm{R}_0)$ by truncation. The lower bound uses the zero-error NAND-tree algorithm.'}
+    R:      {a: 1.3267, b: 1.94238, tight: false, w: NANDtree, refs: [SaksWigderson86, Santha95, Kothari26], note: 'Theorem 2 and Remark 6 of [Kothari26]. The NAND exponent is rounded down.'}
     C:      {a: 2,    b: 2, tight: true,  w: ANDOR}
     RC:     {a: 2,    b: 2, tight: true,  w: ANDOR}
     bs:     {a: 2,    b: 2, tight: true,  w: ANDOR, note: 'Settled: $\deg\le\mathrm{s}^2\le\mathrm{bs}^2$ [Huang19], matched by $\wedge\circ\vee$.'}

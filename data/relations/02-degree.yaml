@@ -5,6 +5,44 @@
 
 relations:
 
+- from: deg
+  to: R
+  setting: total
+  status: gap
+  upper:
+    - stmt: '\deg(f) = O(\mathrm{R}(f)^{1.94238})'
+      form: {exp: 1.94238, kind: const}
+      refs: [Kothari26]
+      note: 'Theorem 2 with the optimized parameters of Remark 6. Restriction to a maximum-degree monomial gives an evasive function on $\deg(f)$ variables.'
+      conf: high
+  lower:
+    - stmt: '\deg(f_n) = \Omega(\mathrm{R}(f_n)^{1.3267})'
+      form: {exp: 1.3267, kind: const}
+      refs: [Kothari26, SaksWigderson86, Santha95]
+      witness: NANDtree
+      note: 'See the paragraph before Theorem 2 of [Kothari26]. The exact power is $1/\log_2((1+\sqrt{33})/4)$, rounded down here.'
+      conf: high
+  see_also: [D, R0, NANDtree, open-D-vs-R]
+
+- from: deg
+  to: R0
+  setting: total
+  status: gap
+  upper:
+    - stmt: '\deg(f) = O(\mathrm{R}_0(f)^{1.94238})'
+      form: {exp: 1.94238, kind: const}
+      refs: [Kothari26, BdW02]
+      note: 'Corollary of Theorem 2 and Remark 6. Truncating a zero-error algorithm at three times its worst-case expected cost gives error at most $1/3$.'
+      conf: high
+  lower:
+    - stmt: '\deg(f_n) = \Omega(\mathrm{R}_0(f_n)^{1.3267})'
+      form: {exp: 1.3267, kind: const}
+      refs: [SaksWigderson86, Kothari26]
+      witness: NANDtree
+      note: 'The balanced NAND tree has full degree and zero-error cost $\Theta(((1+\sqrt{33})/4)^d)$ at depth $d$.'
+      conf: high
+  see_also: [deg, R, NANDtree]
+
 # ---------------------------------------------------- deg vs s (Huang)
 - from: deg
   to: s
@@ -215,16 +253,15 @@ relations:
 #
 # Fortnow's question -- is every measure polynomially bounded by rational
 # degree? -- was answered in the affirmative in 2026 [KKWY26], thirty-two
-# years after Nisan and Szegedy wrote it down. The three records below are
-# the whole of the new column: everything else in it is closure through
-# D <= 16 rdeg^4. Before them the column read "a, ?" in every cell.
+# years after Nisan and Szegedy wrote it down. Corollary 4 improves on the
+# general bound D <= 16 rdeg^4 for degree, sensitivity and block sensitivity.
 - from: D
   to: rdeg
   setting: total
   status: gap
   upper:
     - stmt: '\mathrm{D}(f) \le 4\,\deg_{\pm}(f)^2\,\mathrm{rdeg}(f)^2 \le 16\,\mathrm{rdeg}(f)^4'
-      form: {exp: 4, kind: exact}
+      form: {exp: 4, kind: const}
       refs: [KKWY26]
       note: |
         Theorem 4, and the resolution of Fortnow's question. The proof turns on
@@ -276,10 +313,7 @@ relations:
         Theorem 8 *does* become a $\log\mathrm{rdeg}$: apply Theorem 8 not to $f$
         but to $f$ restricted to a maximal monomial of its polynomial, which has
         only $\deg(f)$ variables and no larger $\mathrm{rdeg}$ or $\deg_{\pm}$.
-        The same restriction trick works for $\mathrm{s}$ and fails for
-        $\mathrm{D}$, which is why $\mathrm{D}$ vs $\mathrm{rdeg}$ is stuck at $4$
-        -- it would need $\mathrm{D}$ to condense onto $\mathrm{poly}(\mathrm{D})$
-        variables.
+        Equation (54) uses a different restriction for $\mathrm{bs}$ and $\mathrm{s}$.
       conf: high
   lower:
     - stmt: '\deg(f_n) = \Omega(\mathrm{rdeg}(f_n)^2)'
@@ -294,6 +328,29 @@ relations:
     $\mathrm{rdeg} = \widetilde\Omega(\deg^{1/3})$. The exponent is now known to
     lie in $[2,3]$.
   see_also: [deg, rdeg, sdeg, ANDEH, open-rdeg]
+
+- from: bs
+  to: rdeg
+  setting: total
+  status: gap
+  upper:
+    - stmt: '\mathrm{bs}(f) = O\big(\mathrm{rdeg}(f)^3\log(2+\mathrm{rdeg}(f))\big)'
+      form: {exp: 3, log: 1, kind: const}
+      refs: [KKWY26]
+      note: |
+        Corollary 4, equation (54). Restrict to the union of a maximum collection
+        of disjoint minimal sensitive blocks at one input. This preserves block
+        sensitivity on at most $\mathrm{bs}(f)^2$ variables. Equation (56) then
+        replaces the arity logarithm of Theorem 8 by a logarithm in rational degree.
+      conf: high
+  lower:
+    - stmt: '\mathrm{bs}(f_n) = \Omega(\mathrm{rdeg}(f_n)^2)'
+      form: {exp: 2, kind: const}
+      witness: ANDEH
+      refs: [IJKKKSWW23]
+      note: 'Proposition 30 gives the separation for sensitivity. Use $\mathrm{bs}\ge\mathrm{s}$.'
+      conf: high
+  see_also: [s, deg, rdeg, ANDEH, open-rdeg]
 
 - from: s
   to: rdeg
@@ -319,18 +376,18 @@ relations:
   status: settled
   upper:
     - stmt: '\deg_{\pm}(f) \le 2\,\mathrm{rdeg}(f)'
-      form: {exp: 1, kind: exact}
+      form: {exp: 1, kind: const}
       refs: [KKWY26, IJKKKSWW23]
       note: |
         Fact 2. If $p/q = f$ on the domain then $(q-2p)q$ is a sign representation:
         it equals $-q^2 < 0$ where $f = 1$ and $q^2 > 0$ where $f = 0$. The factor
         $2$ is not removable -- $\deg_{\pm}(\oplus_n) = n$ while
-        $\mathrm{rdeg}(\oplus_n) = n/2$. Only the identity $p/q = f$ *on the domain*
+        $\mathrm{rdeg}(\oplus_n) = n/2$ for even $n$. Only the identity $p/q = f$ *on the domain*
         is used, so the bound holds on promises as well, and is recorded here for
         the partial setting so that the total one inherits it.
       conf: high
   lower:
-    - stmt: '\deg_{\pm}(\oplus_n) = n = 2\,\mathrm{rdeg}(\oplus_n)'
+    - stmt: '\deg_{\pm}(\oplus_n) = n = 2\,\mathrm{rdeg}(\oplus_n)\quad(n\text{ even})'
       form: {exp: 1, kind: const}
       witness: PARITY
       refs: [KKWY26]

@@ -217,7 +217,7 @@ functions:
   witnesses:
     - {of: [D, R0],  setting: total, statement: '$\mathrm{D} = \Theta(\mathrm{R}_0^{1.327\ldots})$ -- for 30 years the best known D-vs-$\mathrm{R}_0$ separation, until [ABBLSS17] made it quadratic.', refs: [SaksWigderson86]}
     - {of: [QE, R0], setting: total, statement: '$\mathrm{Q}_E = \Theta(\mathrm{R}_0^{1.33})$: the witness cited in the $\mathrm{Q}_E$-vs-$\mathrm{R}_0$ and $\mathrm{Q}_E$-vs-$\mathrm{R}$ cells.', refs: [ABKRT21]}
-    - {of: [deg, R],  setting: total, statement: '$\deg = \Theta(\mathrm{R}^{1.33})$: the best known deg-vs-R separation.', refs: [ABKRT21]}
+    - {of: [deg, R],  setting: total, statement: '$\deg = \Theta(\mathrm{R}^{1/\log_2((1+\sqrt{33})/4)})$ on this family.', refs: [SaksWigderson86, Santha95, Kothari26]}
     - {of: [D, Q],    setting: total, statement: '$\mathrm{D}=\mathrm{Q}^2$; the *conjectured* extreme for read-once formulas.', refs: [FGG08]}
   notes: |
     The Saks-Wigderson conjecture -- that $\mathrm{D}(f) = O(\mathrm{R}_0(f)^{1.33})$
@@ -836,9 +836,9 @@ functions:
     relative attains exponent $\approx 2.20$, and a 30-variable instance already
     beats exponent $2$ with an exactly computable $\lambda$.
     The rigorous exponent $2.12697356\ldots$ (approximately $2.12$, usually
-    quoted as $2.127$) is weaker than the
-    current $2.1308255793978239\ldots$ lower endpoint supplied by
-    [[Prove2MeTournament]] [Prove2MeSensitivity26]. The numerical $2.20$
+    quoted as $2.127$) is weaker than the bound from
+    [[Prove2MeDecFamily]] [Prove2MeDec26], since $\lambda\le\mathrm{s}$ [ABKRT21].
+    The numerical $2.20$
     value is not an established lower bound.
   refs: [Meiburg26, ABKRT21]
   see_also: [bs, lambda, AND]

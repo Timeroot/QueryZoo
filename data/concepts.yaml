@@ -35,7 +35,7 @@ concepts:
 
     | relation | total | partial |
     |---|---|---|
-    | $\mathrm{D}$ vs $\mathrm{R}$ | $\mathrm{D}=O(\mathrm{R}^3)$ | unbounded ([[promiseFind1]]) |
+    | $\mathrm{D}$ vs $\mathrm{R}$ | $\mathrm{D}=O(\mathrm{R}^{2.94238})$ [Kothari26] | unbounded ([[promiseFind1]]) |
     | $\mathrm{R}$ vs $\mathrm{Q}$ | $\mathrm{R}=O(\mathrm{Q}^4)$ | unbounded ([[Forrelation]], [[Simon]]) |
     | $\mathrm{Q}$ vs $\widetilde{\deg}$ | polynomial | exponential [AmbainisBelovs23] |
     | $\mathrm{D}$ vs $\mathrm{s}$ | $\mathrm{D}\le\mathrm{s}^4$ | unbounded |
@@ -78,7 +78,7 @@ concepts:
     Total search problems are much closer to partial functions than to total
     functions: [BenDavidKundu24search] give explicit conversions in both
     directions, and use them to transport exponential separations back and forth.
-  refs: [BenDavidKundu24search, CDM23, AmbainisBelovs23, BdW02]
+  refs: [BenDavidKundu24search, CDM23, AmbainisBelovs23, BdW02, Kothari26]
   see_also: [D, R, Q, psD, cjdeg, Forrelation, promiseFind1, Simon]
 
 - id: cost-conventions
@@ -487,15 +487,9 @@ concepts:
 
     $$\mathrm{bs}(f) \le 2\deg(f)^2 \le 2\mathrm{s}(f)^4.$$
 
-    The quadratic strengthening was refuted by [OpenAISensitivity26]. The latest
-
-    public campaign theorem [Prove2MeSensitivity26] gives
-
-    $\mathrm{bs}\ge\mathrm{s}^{\alpha-\varepsilon}$ for every $\varepsilon>0$ and
-
-    arbitrarily large sensitivity, where
-
-    $\alpha=\log(14055^8)/\log(3738277295413674)=2.1308255793978239\ldots$.
+    [OpenAISensitivity26] refuted the quadratic strengthening. The December 21
+    mission [Prove2MeDec26] reports $\mathrm{bs}\ge\mathrm{s}^{2.144007-o(1)}$
+    along a sequence with $\mathrm{s}\to\infty$.
 
     The quartic universal upper bound remains. See [[open-bs-vs-s]].
 
@@ -509,7 +503,7 @@ concepts:
   - AmbainisSun11
   - HKP11
   - OpenAISensitivity26
-  - Prove2MeSensitivity26
+  - Prove2MeDec26
   see_also:
   - s
   - bs
@@ -520,7 +514,7 @@ concepts:
   - open-bs-vs-s
   - Rubinstein
   - OpenAINestedTournament
-  - Prove2MeTournament
+  - Prove2MeDecFamily
 
 - id: monotone
   title: "Monotone functions"

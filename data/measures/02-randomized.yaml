@@ -43,12 +43,12 @@ measures:
     relation: {defined: yes, note: 'Must output some valid $o$ with probability $\ge 1-\varepsilon$. Yao-style minimax for relations is subtler; see [[settings]].'}
   facts:
     - '$\mathrm{bs}(f) \le 3\,\mathrm{R}(f)$ and $\widetilde{\deg}(f) \le \mathrm{R}(f)$ [Nisan; BBCMdW01].'
-    - '$\mathrm{D}(f) \le 27\,\mathrm{R}(f)^3$ [Nisan]. Best known separation is $\mathrm{D} = \tilde\Omega(\mathrm{R}^2)$ [ABBLSS17], so the truth is between $2$ and $3$.'
+    - 'For total functions $\mathrm{D}=O(\mathrm{R}^{2.94238})$ [Kothari26, Remark 6]. The pointer family gives $\mathrm{D}=\widetilde\Omega(\mathrm{R}^2)$ [ABBLSS17].'
     - 'Composition can *fail*: there are partial $f,g$ with $\mathrm{R}(f\circ g) \ll \mathrm{R}(f)\mathrm{R}(g)$ [BenDavidBlais20composition].'
     - '$\mathrm{R}_\varepsilon(f) = \max_\mu \mathrm{D}^\mu_\varepsilon(f)$ (Yao), for the worst-case-cost convention.'
     - 'Composition holds with an outer-input-size logarithmic loss, even for partial Boolean functions: $\mathrm{R}(f\circ g^n)=\Omega(\mathrm{R}(f)\mathrm{R}(g)/\log(n+1))$ [PednekarPodder26STOC]. Constant-factor composition fails even for total functions [Meiburg26composition]; see [[comp-R]].'
     - The optimal total-function $\mathrm{R}$-versus-$\mathrm{Q}$ power is 4 [OpenAI26QuarticRQ]. The new family rules out every power below 4, matching $\mathrm{R}\le\mathrm{D}=O(\mathrm{Q}^4)$ [ABKRT21]; see [[OpenAIQuarticRQ]].
-  refs: [Nisan91, BBCMdW01, BdW02, ABBLSS17, PednekarPodder26STOC, Meiburg26composition, OpenAI26QuarticRQ]
+  refs: [Nisan91, BBCMdW01, BdW02, ABBLSS17, Kothari26, PednekarPodder26STOC, Meiburg26composition, OpenAI26QuarticRQ]
   related: [R0, D, Q, Rbar, RS, noisyR]
   see_also: [R0, Rbar, D, Q, noisyR, LR, RS]
   confidence: high

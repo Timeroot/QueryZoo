@@ -1009,7 +1009,7 @@ BBGJK21:
   year: 2021
   arxiv: "2102.08348"
   doi: "10.1109/FOCS52979.2021.00020"
-  note: "Cited as [BBG+22] in the Iyer et al. table. Source of the current best C-vs-s (cubic), C-vs-lambda (quartic), C-vs-deg (quadratic) and C-vs-deg-tilde (cubic) separations."
+  note: "Corollaries 4–6 give separations of certificate complexity from degree, sensitivity and approximate degree, respectively. The constructions differ."
 
 AmbainisBelovs23:
   authors: [Ambainis, A., Belovs, A.]
@@ -1975,6 +1975,12 @@ KLLPV26:
   arxiv: '2609.26757'
   note: Read v1, September 22, 2026. The degree measures, including degree certification, require bounded
     polynomials on the whole Boolean cube, even outside a promise.
+Kothari26:
+  authors: ['Kothari, Robin']
+  title: Deterministic vs. randomized query complexity
+  year: 2026
+  arxiv: '2612.04325'
+  note: 'Theorems 1 and 2 give exponents 2.943 and 1.943. Remark 6 sharpens these to 2.94238 and 1.94238 for total Boolean functions.'
 BenDavidKothari26:
   authors:
   - Ben-David, Shalev
@@ -2011,6 +2017,12 @@ OpenAISensitivity26:
   url: https://github.com/openai/math/blob/main/preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/paper.pdf
   note: September 25, 2026. Theorem 1.1 refutes every universal quadratic bound; Corollary 4.3 obtains
     a fixed exponent α>2 by self-composition. Adapts Meiburg’s tournament architecture to ordinary sensitivity.
+Prove2MeDec26:
+  authors: ['Prove2Me campaign contributors']
+  title: 'Block Sensitivity vs. Sensitivity, Reach 2.144007'
+  year: 2026
+  url: https://beta.prove2.me/campaigns/block-sensitivity-vs-sensitivity
+  note: 'The campaign lists this mission as solved on December 21, 2026. The formalization status is as reported by Prove2Me. The campaign uses an asymptotic exponent with an o(1) loss.'
 Prove2MeSensitivity26:
   authors:
   - Prove2Me campaign contributors (including yousofy; see source attribution)
